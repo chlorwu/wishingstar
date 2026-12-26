@@ -33,6 +33,8 @@ let tapX=0;
 let tapY=0;
 let starCount=0;
 let placing=false;
+let pendingWish = null;
+let floatingStar = null;
 
 function showStar(star) {
     const image = document.createElement("img");
@@ -60,11 +62,7 @@ notebook.on("child_added", function (snapshot) {
 
 placeButton.addEventListener("click", function (event) {
     event.stopPropagation();
-    placing = true;
-    sky.classList.add("placing");
-    hint.hidden = false;
-    placeButton.hidden = true;
-    cancelButton.hidden = false;
+    writeBox.showModal();
 });
  
 function stopPlacing() {
@@ -73,24 +71,56 @@ function stopPlacing() {
     hint.hidden = true;
     placeButton.hidden = false;
     cancelButton.hidden = true;
+    pendingWish = null; // Clear saved data
+    
+    if (floatingStar) {
+        floatingStar.remove();
+        floatingStar = null;
+    }
 }
  
 cancelButton.addEventListener("click", stopPlacing);
 
 sky.addEventListener("click", function (event) {
-    if (!placing) return;
- 
+    if (!placing || !pendingWish) return;
+    
     const box = sky.getBoundingClientRect();
-    tapX = Math.round((event.clientX - box.left) / box.width * 100);
-    tapY = Math.round((event.clientY - box.top) / box.height * 100);
- 
+    tapX = Math.round(((event.clientX - box.left) / box.width) * 100);
+    tapY = Math.round(((event.clientY - box.top) / box.height) * 100);
+    
+    notebook.push({
+        name: pendingWish.name,
+        message: pendingWish.message,
+        picture: pendingWish.picture,
+        x: tapX,
+        y: tapY
+    });
+    
     stopPlacing();
-    writeBox.showModal();
 });
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const picture = form.querySelector("input[name='star']:checked").value;
+    pendingWish = {
+        name: nameInput.value.trim(),
+        message: wishInput.value.trim(),
+        picture: form.querySelector("input[name='star']:checked").value
+    };
+
+    wishInput.value = "";
+    writeBox.close();
+
+    placing = true;
+    sky.classList.add("placing");
+    hint.hidden = false;
+    placeButton.hidden = true;
+    cancelButton.hidden = false;
+
+    floatingStar = document.createElement("img");
+    floatingStar.src = pendingWish.picture;
+    floatingStar.className = "star floating-star";
+    document.body.appendChild(floatingStar);
+
  
     notebook.push({
         name: nameInput.value.trim(),
@@ -116,6 +146,13 @@ readBox.addEventListener("click", function (event) {
     if (event.target === readBox) {
         readBox.close();
     }
+});
+
+document.addEventListener("mousemove", function (event) {
+    if (!placing || !floatingStar) return;
+    
+    floatingStar.style.left = event.pageX + "px";
+    floatingStar.style.top = event.pageY + "px";
 });
 
 document.getElementById('returnHome').addEventListener('click', () => {

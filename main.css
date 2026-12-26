@@ -49,6 +49,11 @@ button {
     transform: translate(-50%, -50%);
 }
 
+.floating-star {
+    pointer-events: none;
+    z-index: 9999;
+}
+
 .star:hover{
     transform: translate(-50%, -50%) scale(1.2);
 }
