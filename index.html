@@ -12,11 +12,47 @@
             <section class="home-content" id="home">
                 <h1>make a wish upon a star</h1>
                 <p id="count">0 wishes</p>
-                <p id="hint" hidden>tap the sky where you want your star!</p>
                 <button id="placeButton">make a wish!</button>
                 <button id="cancelButton" class="outline" hidden>cancel :[</button>
+                <p id="hint" hidden>tap the sky where you want your star!</p>
             </section>
         </main>
         <button id="returnHome" class="return-home" type="button">Return home</button>
+        <dialog id="writeBox">
+            <form id="form">
+                <h2>make a wish</h2>
+
+                <p>pick a star:</p>
+                <div id="picker">
+                    <label><input type="radio" name="star" value="star1.png" checked><img src="star1.png" alt="Star 1"></label>
+                    <label><input type="radio" name="star" value="star2.png"><img src="star2.png" alt="Star 2"></label>
+                    <label><input type="radio" name="star" value="star3.png"><img src="star3.png" alt="Star 3"></label>
+                    <label><input type="radio" name="star" value="star4.png"><img src="star4.png" alt="Star 4"></label>
+                    <label><input type="radio" name="star" value="star5.png"><img src="star5.png" alt="Star 5"></label>
+                </div>
+
+                <label for="nameInput">your name</label>
+                <input id="nameInput" type="text" maxlength="30" required>
+
+                <label for="wishInput">your wish</label>
+                <textarea id="wishInput" maxlength="200" rows="4" required></textarea>
+
+                <p class="note">your wish will be visible to everyone :]</p>
+
+                <button type="send">place star in sky</button>
+                <button type="button" id="formCancel" class="outline">cancel</button>
+                
+            </form>
+        </dialog>
+
+        <dialog id="readBox">
+            <img id="readStar" alt="" width="80">
+            <p id="readStar"></p>
+            <p id="readName" class="note"></p>
+            <button id="closeButton" class="outline">close</button>
+        </dialog>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="script.js"></script>
     </body>
 </html>
