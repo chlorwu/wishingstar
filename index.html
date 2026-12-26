@@ -5,15 +5,18 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>wishing star</title>
         <link rel="stylesheet" href="main.css">
+        <script src="script.js" defer></script>
     </head>
     <body>
-        <h1>make a wish upon a star!</h1>
-        <p id="count">0 wishes!</p>
-        <p id="hint" hidden>tap the sky where you want your star!</p>
-        <div id="sky">
-            <img src="/sky.png" alt="sky background">
-        </div>
-        <button id="placeButton">make a wish!</button>
-        <button id="cancelButton" class="outline" hidden>cancel :[</button>
+        <main class="sky-page">
+            <section class="home-content" id="home">
+                <h1>make a wish upon a star</h1>
+                <p id="count">0 wishes</p>
+                <p id="hint" hidden>tap the sky where you want your star!</p>
+                <button id="placeButton">make a wish!</button>
+                <button id="cancelButton" class="outline" hidden>cancel :[</button>
+            </section>
+        </main>
+        <button id="returnHome" class="return-home" type="button">Return home</button>
     </body>
 </html>

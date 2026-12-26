@@ -1,0 +1,65 @@
+*{
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    margin: 0;
+    color: white;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.sky-page{
+    width: 200vw;
+    min-height: 200vh;
+    background-image: url('sky.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.home-content{
+    display: flex;
+    width: 100vw;
+    min-height: 100vh;
+    padding: 16px;
+    align-items: center;
+    flex-direction: column;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+}
+
+. star{
+    position: absolute;
+    width: 10%;
+    transform: translate(-50%, -50%);
+}
+
+.star:hover{
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+#sky.placing .star{
+    pointer-events:none;
+}
+
+.return-home{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    background: #1b2850;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
