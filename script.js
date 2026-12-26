@@ -1,3 +1,115 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyAW2Fx5BWEa-mUNFAfeNfZLxP1DZGcixts",
+  authDomain: "wishingstar-b7bd9.firebaseapp.com",
+  databaseURL: "https://wishingstar-b7bd9-default-rtdb.firebaseio.com",
+  projectId: "wishingstar-b7bd9",
+  storageBucket: "wishingstar-b7bd9.firebasestorage.app",
+  messagingSenderId: "210063050431",
+  appId: "1:210063050431:web:4b5e4ece7a14411f3be80a"
+};
+
+firebase.initializeApp(firebaseConfig);
+const sky = document.getElementById("sky");
+const notebook = firebase.database().ref("stars");
+
+const count = document.getElementById("count");
+const hint = document.getElementById("hint");
+const placeButton = document.getElementById("placeButton");
+const cancelButton = document.getElementById("cancelButton");
+
+const writeBox = document.getElementById("writeBox");
+const form = document.getElementById("form");
+const nameInput = document.getElementById("nameInput");
+const wishInput = document.getElementById("wishInput");
+const formCancel = document.getElementById("formCancel");
+
+const readBox = document.getElementById("readBox");
+const readStar = document.getElementById("readStar");
+const readName = document.getElementById("readName");
+const closeButton = document.getElementById("closeButton");
+
+let tapX=0;
+let tapY=0;
+let starCount=0;
+let placing=false;
+
+function showStar(star) {
+    const image = document.createElement("img");
+    image.src = star.picture;
+    image.className = "star";
+    image.style.left = star.x + "%";
+    image.style.top = star.y + "%";
+ 
+    image.addEventListener("click", function () {
+        readStar.src = star.picture;
+        readWish.textContent = star.message;
+        readName.textContent = "from " + star.name;
+        readBox.showModal();
+    });
+ 
+    sky.appendChild(image);
+ 
+    starCount = starCount + 1;
+    count.textContent = "stars: " + starCount;
+}
+
+notebook.on("child_added", function (snapshot) {
+    showStar(snapshot.val());
+});
+
+placeButton.addEventListener("click", function () {
+    placing = true;
+    sky.classList.add("placing");
+    hint.hidden = false;
+    placeButton.hidden = true;
+    cancelButton.hidden = false;
+});
+ 
+function stopPlacing() {
+    placing = false;
+    sky.classList.remove("placing");
+    hint.hidden = true;
+    hangButton.hidden = false;
+    cancelButton.hidden = true;
+}
+ 
+cancelButton.addEventListener("click", stopPlacing);
+
+sky.addEventListener("click", function (event) {
+    if (!placing) return;
+ 
+    const box = sky.getBoundingClientRect();
+    tapX = Math.round((event.clientX - box.left) / box.width * 100);
+    tapY = Math.round((event.clientY - box.top) / box.height * 100);
+ 
+    stopPlacing();
+    writeBox.showModal();
+});
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const picture = form.querySelector("input[name='star']:checked").value;
+ 
+    notebook.push({
+        name: nameInput.value.trim(),
+        message: wishInput.value.trim(),
+        picture: picture,
+        x: tapX,
+        y: tapY
+    });
+ 
+    wishInput.value = "";
+    writeBox.close();
+});
+
+formCancel.addEventListener("click", function () {
+    writeBox.close();
+});
+ 
+closeButton.addEventListener("click", function () {
+    readBox.close();
+});
+
 document.getElementById('returnHome').addEventListener('click', () => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: window.innerWidth / 2, behavior: 'smooth' });
 });

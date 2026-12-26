@@ -5,10 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>wishing star</title>
         <link rel="stylesheet" href="main.css">
-        <script src="script.js" defer></script>
     </head>
     <body>
-        <main class="sky-page">
+        <main class="sky-page" id="sky">
             <section class="home-content" id="home">
                 <h1>make a wish upon a star</h1>
                 <p id="count">0 wishes</p>
@@ -39,7 +38,7 @@
 
                 <p class="note">your wish will be visible to everyone :]</p>
 
-                <button type="send">place star in sky</button>
+                <button type="submit">place star in sky</button>
                 <button type="button" id="formCancel" class="outline">cancel</button>
                 
             </form>
@@ -47,7 +46,7 @@
 
         <dialog id="readBox">
             <img id="readStar" alt="" width="80">
-            <p id="readStar"></p>
+            <p id="readWish"></p>
             <p id="readName" class="note"></p>
             <button id="closeButton" class="outline">close</button>
         </dialog>
