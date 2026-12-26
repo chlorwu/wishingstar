@@ -88,6 +88,29 @@ button {
     background: #e5f3e9;
 }
 
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 6px white;
+    pointer-events: none;
+    z-index: 9998;
+    animation: waterfall 1s linear forwards;
+}
+
+@keyframes waterfall {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, 80px) scale(0);
+        opacity: 0;
+    }
+}
+
 .return-home {
     position: fixed;
     right: 20px;

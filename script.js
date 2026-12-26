@@ -119,7 +119,7 @@ form.addEventListener("submit", function (event) {
     floatingStar = document.createElement("img");
     floatingStar.src = pendingWish.picture;
     floatingStar.className = "star floating-star";
-    document.body.appendChild(floatingStar);
+    sky.appendChild(floatingStar);
 
  
     notebook.push({
@@ -162,3 +162,30 @@ document.getElementById('returnHome').addEventListener('click', () => {
 window.addEventListener('load', () => {
     window.scrollTo({ top: 0, left: window.innerWidth / 2, behavior: 'instant' });
 });
+
+let currentX = -100;
+let currentY = -100;
+
+document.addEventListener("mousemove", function(event) {
+    currentX = event.pageX;
+    currentY = event.pageY;
+});
+
+setInterval(() => {
+    if (currentX < 0) return; 
+
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    const scatterX = (Math.random() - 0.5) * 16;
+    const scatterY = (Math.random() - 0.5) * 16;
+
+    particle.style.left = (currentX + scatterX) + "px";
+    particle.style.top = (currentY + scatterY) + "px";
+
+    sky.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 1000);
+}, 50);
