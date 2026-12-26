@@ -13,6 +13,16 @@ body{
     font-family: 'Courier New', Courier, monospace;
 }
 
+button {
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    background: #1b2850;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
 .sky-page{
     width: 200vw;
     min-height: 200vh;
@@ -20,25 +30,22 @@ body{
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    position: relative;
 }
 
 .home-content{
     display: flex;
     width: 100vw;
+    margin: 0 auto;
     min-height: 100vh;
     padding: 16px;
     align-items: center;
     flex-direction: column;
 }
 
-.outline {
-    background: transparent;
-    color: inherit;
-}
-
 .star{
     position: absolute;
-    width: 10%;
+    width: 3%;
     transform: translate(-50%, -50%);
 }
 
@@ -67,25 +74,18 @@ body{
     padding: 4px;
     object-fit: contain;
     border: 3px solid transparent;
-    border-radius: 12px;
+    border-radius: 1px;
     cursor: pointer;
 }
 
 #picker input:checked + img {
-    border-color: green;
+    border-color: rgb(138, 227, 188);
     background: #e5f3e9;
 }
 
-.return-home{
+.return-home {
     position: fixed;
     right: 20px;
     bottom: 20px;
     z-index: 1;
-    padding: 12px 16px;
-    border: 1px solid transparent;
-    border-radius: 1px;
-    background: #1b2850;
-    color: white;
-    font: inherit;
-    cursor: pointer;
 }

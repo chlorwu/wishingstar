@@ -26,6 +26,7 @@ const formCancel = document.getElementById("formCancel");
 const readBox = document.getElementById("readBox");
 const readStar = document.getElementById("readStar");
 const readName = document.getElementById("readName");
+const readWish = document.getElementById("readWish");
 const closeButton = document.getElementById("closeButton");
 
 let tapX=0;
@@ -57,7 +58,8 @@ notebook.on("child_added", function (snapshot) {
     showStar(snapshot.val());
 });
 
-placeButton.addEventListener("click", function () {
+placeButton.addEventListener("click", function (event) {
+    event.stopPropagation();
     placing = true;
     sky.classList.add("placing");
     hint.hidden = false;
@@ -69,7 +71,7 @@ function stopPlacing() {
     placing = false;
     sky.classList.remove("placing");
     hint.hidden = true;
-    hangButton.hidden = false;
+    placeButton.hidden = false;
     cancelButton.hidden = true;
 }
  
@@ -110,6 +112,16 @@ closeButton.addEventListener("click", function () {
     readBox.close();
 });
 
+readBox.addEventListener("click", function (event) {
+    if (event.target === readBox) {
+        readBox.close();
+    }
+});
+
 document.getElementById('returnHome').addEventListener('click', () => {
     window.scrollTo({ top: 0, left: window.innerWidth / 2, behavior: 'smooth' });
+});
+
+window.addEventListener('load', () => {
+    window.scrollTo({ top: 0, left: window.innerWidth / 2, behavior: 'instant' });
 });
