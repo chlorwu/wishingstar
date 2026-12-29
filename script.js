@@ -53,7 +53,7 @@ function showStar(star) {
     sky.appendChild(image);
  
     starCount = starCount + 1;
-    count.textContent = "stars: " + starCount;
+    count.textContent = "wishes: " + starCount;
 }
 
 notebook.on("child_added", function (snapshot) {
@@ -163,25 +163,36 @@ window.addEventListener('load', () => {
     window.scrollTo({ top: 0, left: window.innerWidth / 2, behavior: 'instant' });
 });
 
-let currentX = -100;
-let currentY = -100;
+let clientX = -100;
+let clientY = -100;
 
-document.addEventListener("mousemove", function(event) {
-    currentX = event.pageX;
-    currentY = event.pageY;
+function updateFloatingStar() {
+    if (!placing || !floatingStar) return;
+    const box = sky.getBoundingClientRect();
+    floatingStar.style.left = (clientX - box.left) + "px";
+    floatingStar.style.top = (clientY - box.top) + "px";
+}
+
+document.addEventListener("mousemove", function (event) {
+    clientX = event.clientX;
+    clientY = event.clientY;
+    updateFloatingStar();
 });
 
-setInterval(() => {
-    if (currentX < 0) return; 
+window.addEventListener("scroll", updateFloatingStar, { passive: true });
 
+setInterval(() => {
+    if (clientX < 0) return;
+
+    const box = sky.getBoundingClientRect();
     const particle = document.createElement("div");
     particle.className = "particle";
 
     const scatterX = (Math.random() - 0.5) * 16;
     const scatterY = (Math.random() - 0.5) * 16;
 
-    particle.style.left = (currentX + scatterX) + "px";
-    particle.style.top = (currentY + scatterY) + "px";
+    particle.style.left = (clientX - box.left + scatterX) + "px";
+    particle.style.top = (clientY - box.top + scatterY) + "px";
 
     sky.appendChild(particle);
 
